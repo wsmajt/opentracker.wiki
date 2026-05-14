@@ -23,6 +23,7 @@ This will:
 2. Wait for you to log in
 3. Automatically scan your browsers for OpenCode cookies
 4. Save them to `~/.config/opentracker/opencode-cookies.txt`
+5. Automatically detect and save your workspace ID to config
 
 **Supported browsers:** Chrome, Firefox, Zen Browser, Chromium, Edge, and more.
 
@@ -66,20 +67,20 @@ opentracker fetch opencode-go --force
   {
     "provider": "opencode-go",
     "usage": {
-      "primary": {
-        "usedPercent": 10,
-        "resetsAt": "2026-05-13T23:47:22Z",
-        "windowMinutes": 201
+      "rolling": {
+        "usedPercent": 35,
+        "resetsAt": "2026-05-14T23:46:05Z",
+        "windowMinutes": 175
       },
-      "secondary": {
-        "usedPercent": 7,
-        "resetsAt": "2026-05-17T23:26:22Z",
-        "windowMinutes": 5940
+      "weekly": {
+        "usedPercent": 38,
+        "resetsAt": "2026-05-18T00:00:00Z",
+        "windowMinutes": 4509
       },
-      "tertiary": {
-        "usedPercent": 25,
-        "resetsAt": "2026-05-22T18:26:22Z",
-        "windowMinutes": 12840
+      "monthly": {
+        "usedPercent": 41,
+        "resetsAt": "2026-05-22T19:18:53Z",
+        "windowMinutes": 11442
       }
     }
   }
@@ -97,3 +98,7 @@ opentracker fetch opencode-go --force
 ### "session expired or no usage data found"
 
 Your cookies have expired. Run `opentracker login opencode` again to refresh them.
+
+### "opencode workspace not set"
+
+Run `opentracker login opencode` to auto-detect your workspace. If detection fails, you can manually provide your workspace ID when prompted.
