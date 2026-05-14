@@ -1,5 +1,4 @@
 * **[Home](Home)**
 * **[Configuration](Configuration)**
-* **Providers**
-  - [Overview](Providers)
+* **[Providers](Providers)**
   - [OpenCode](OpenCode)
