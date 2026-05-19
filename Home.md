@@ -4,13 +4,14 @@ Welcome to the **OpenTracker** wiki! This is the central documentation hub for t
 
 ## What is OpenTracker?
 
-OpenTracker is a lightweight CLI tool for tracking AI provider usage limits. It currently supports **OpenCode** with a modular architecture designed for easy extension.
+OpenTracker is a lightweight CLI tool for tracking AI provider usage limits. It currently supports **OpenCode** and **Codex** with a modular architecture designed for easy extension.
 
 ## Quick Links
 
 - [[Configuration]] — Config file format, locations, and troubleshooting
 - [[Providers]] — Provider system overview and how to add new ones
   - [[OpenCode]] — OpenCode provider details, login, and usage
+  - [[Codex]] — Codex/OpenAI provider details, login, and usage
 
 ## Quick Start
 
@@ -23,8 +24,12 @@ make build
 # Login to OpenCode (auto-imports cookies!)
 opentracker login opencode
 
+# Or login to Codex
+opentracker login codex
+
 # Fetch usage data
 opentracker fetch opencode-go
+opentracker fetch codex
 ```
 
 ## Resources

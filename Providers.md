@@ -7,6 +7,7 @@ OpenTracker uses a modular provider system. Each provider handles authentication
 | Provider | Command | Description |
 |----------|---------|-------------|
 | OpenCode | `opencode-go` | OpenCode AI Go plan usage tracking |
+| Codex | `codex` | Codex / OpenAI usage via Codex CLI auth |
 
 ## How Providers Work
 
@@ -35,3 +36,4 @@ func init() {
 ## Provider-Specific Documentation
 
 - [[OpenCode]] — Login, cookie handling, plans
+- [[Codex]] — Login, OAuth tokens, usage fetching
