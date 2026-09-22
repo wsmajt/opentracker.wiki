@@ -32,7 +32,7 @@ OpenTracker stores its configuration in a JSON file.
 
 1. Log in to [OpenCode](https://opencode.ai)
 2. Go to your workspace dashboard
-3. The workspace ID is in the URL: `https://opencode.ai/workspace/<workspace-id>`
+3. The workspace ID is in the URL: `https://opencode.ai/console/<workspace-id>/usage`
 
 ## Cookie Storage
 

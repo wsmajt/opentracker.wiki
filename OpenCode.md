@@ -6,7 +6,8 @@ The OpenCode provider tracks usage limits for [OpenCode](https://opencode.ai) AI
 
 | Plan | Command | Description |
 |------|---------|-------------|
-| Go | `opencode-go` | Go plan usage tracking |
+| Go | `opencode-go` | Go plan usage windows (rolling / weekly / monthly) |
+| Zen | `opencode-zen` | Zen pay-as-you-go billing (credits and balance) |
 
 ## Authentication
 
@@ -19,7 +20,7 @@ opentracker login opencode
 ```
 
 This will:
-1. Open `https://opencode.ai/go` in your browser
+1. Open `https://opencode.ai/console/login` in your browser
 2. Wait for you to log in
 3. Automatically scan your browsers for OpenCode cookies
 4. Save them to `~/.config/opentracker/opencode-cookies.txt`
@@ -62,6 +63,8 @@ opentracker fetch opencode-go --force
 
 ### Example Output
 
+Go plan (`opencode-go`) reports the three usage windows. `windowMinutes` is the number of minutes until the window resets:
+
 ```json
 [
   {
@@ -82,6 +85,28 @@ opentracker fetch opencode-go --force
         "resetsAt": "2026-05-22T19:18:53Z",
         "windowMinutes": 11442
       }
+    }
+  }
+]
+```
+
+Zen plan (`opencode-zen`) reports billing data. Micro-cent amounts (1 USD = 1e8 micro-cents) are kept as raw strings and also exposed as dollars:
+
+```json
+[
+  {
+    "provider": "opencode-zen",
+    "usage": {
+      "billingMode": "prepaid",
+      "mode": "pay-as-you-go",
+      "balanceMicroCents": "0",
+      "balanceDollars": 0,
+      "creditLimitMicroCents": null,
+      "availableMicroCents": "0",
+      "availableDollars": 0,
+      "canPurchaseCredits": true,
+      "canEnableAutoRecharge": true,
+      "canEnrollInPrepaid": false
     }
   }
 ]
