@@ -14,7 +14,8 @@ OpenTracker stores its configuration in a JSON file.
 {
   "providers": {
     "opencode": {
-      "workspace": "your-workspace-id"
+      "workspace": "your-workspace-id",
+      "credentialId": "keyring-credential-id"
     }
   }
 }
@@ -26,31 +27,23 @@ OpenTracker stores its configuration in a JSON file.
 |-------|------|----------|-------------|
 | `providers` | object | Yes | Map of provider configurations |
 | `providers.opencode` | object | Yes | OpenCode-specific config |
-| `providers.opencode.workspace` | string | Yes | Your OpenCode workspace ID |
+| `providers.opencode.workspace` | string | Set by login | Verified OpenCode workspace ID |
+| `providers.opencode.credentialId` | string | Set by login | Required for keyring-backed use; identifies the credential record. Do not put cookies or tokens in config. |
 
-## Getting Your Workspace ID
+## OpenCode Credentials
 
-1. Log in to [OpenCode](https://opencode.ai)
-2. Go to your workspace dashboard
-3. The workspace ID is in the URL: `https://opencode.ai/console/<workspace-id>/usage`
+Run `opentracker login opencode` to import the `__Host-console_session` cookie from a supported browser. Login verifies workspaces using OpenCode's console API. A single verified workspace is selected automatically; if multiple are available, choose one from the numbered list. The selected workspace and keyring credential ID are written to this config file; the versioned cookie and workspace record is stored in the OS keyring, not in `config.json` or a Netscape file.
 
-## Cookie Storage
+The OS keyring must be available and unlocked. Linux requires a desktop Secret Service. Locked or unavailable keyrings produce an error; there is no plaintext fallback. Keyring storage does not protect against malware or other processes running as your user that can access your session/keyring.
 
-Cookies are stored in Netscape format at:
-```
-~/.config/opentracker/opencode-cookies.txt
-```
-
-The `login` command automatically imports cookies from your browser. See [[OpenCode]] for details.
-
-The cookie file is plaintext (not encrypted). OpenTracker sets the config directory to `0700` and the cookie file to `0600`; protect backups of your home directory as well.
+On upgrade, a legacy plaintext Netscape cookie file may be migrated only if its session cookie is accepted and its workspace is confirmed by OpenCode's workspace list. The old file is removed only after both the keyring record and config are verified. If the old workspace does not match the cookie session, sign in to the intended account and run login instead. See [[OpenCode]] for recovery and troubleshooting.
 
 ## Troubleshooting
 
 ### "session expired or no usage data found"
 
-Run `opentracker login opencode` again to refresh your cookies.
+Sign in to OpenCode in a supported browser and run `opentracker login opencode` again. If the OS keyring is locked or unavailable, unlock/enable it first; OpenTracker will not fall back to a plaintext cookie file.
 
 ### "opencode not configured"
 
-Create the config file with your workspace ID or run the tool once — it will prompt you.
+Run `opentracker login opencode` to create or update the workspace and keyring credential configuration.

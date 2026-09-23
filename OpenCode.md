@@ -11,7 +11,7 @@ The OpenCode provider tracks usage limits for [OpenCode](https://opencode.ai) AI
 
 ## Authentication
 
-OpenTracker uses browser cookies for authentication. The `login` command can automatically import them.
+OpenTracker authenticates with the OpenCode `__Host-console_session` browser cookie. Login imports it and verifies the account's workspaces against OpenCode's console API.
 
 ### Automatic Cookie Import (Recommended)
 
@@ -22,11 +22,11 @@ opentracker login opencode
 This will:
 1. Open `https://opencode.ai/console/login` in your browser
 2. Wait for you to log in
-3. Scan browser profiles for an OpenCode session and verify the imported session
-4. Save the new cookies and detected workspace ID, replacing the previous account
-5. Clear cached Go and Zen usage so the next fetch uses the new account
+3. Import the `__Host-console_session` cookie and request `GET https://opencode.ai/console/api/orgs` to verify available workspaces
+4. Automatically select the workspace if exactly one is returned; if there are several, show a numbered choice
+5. Save the cookie and selected workspace in the OS keyring, update the workspace and keyring credential ID in config, and clear cached Go and Zen usage
 
-If workspace detection fails and you press Enter at the manual workspace prompt, the login is cancelled without replacing the current account. If multiple browser profiles are logged in, `--verbose` shows which profile was selected; the first valid profile is used.
+If workspace verification fails or you cancel the workspace choice, the login does not replace the current account. If multiple browser profiles are logged in, `--verbose` shows which profile was selected; the first valid profile is used.
 
 **Supported browsers:** Chrome, Firefox, Zen Browser, Chromium, Edge, and more.
 
@@ -40,20 +40,15 @@ opentracker login opencode --verbose
 
 This shows which browsers were checked and why cookies were or weren't found.
 
-### Cookie Storage
+### Secure Cookie Storage
 
-Cookies are stored as an **unencrypted Netscape-format file** at `~/.config/opentracker/opencode-cookies.txt`. OpenTracker restricts the config directory to `0700` and the cookie file to `0600`, including when updating files from older installations. These permissions protect against other local users, but do not encrypt the file or protect it from processes running as your user. Secure home-directory backups accordingly.
+OpenTracker stores versioned cookie and workspace data in your operating system's keyring; `config.json` stores the workspace and the keyring credential ID, not the session cookie. On Linux, a desktop Secret Service keyring must be available and unlocked. If the keyring is locked or unavailable, login/fetch reports an error: OpenTracker does not fall back to storing cookies in plaintext.
 
-### Manual Cookie Export (Fallback)
+Keyring storage is safer than a plaintext file, but it is not protection from malware or other processes running as your logged-in user, which may be able to access your session or keyring.
 
-If automatic import doesn't work:
+Older installations may have a plaintext Netscape cookie file. OpenTracker migrates it only if its session is confirmed against the workspace list returned by OpenCode. The old file is removed only after the keyring record and config have both been verified. If migration cannot be completed (for example, the keyring is locked), resolve the keyring issue and retry; the plaintext file is not used as a fetch fallback.
 
-1. Log in to [OpenCode](https://opencode.ai) in your browser
-2. Export cookies in **Netscape format** to:
-   ```
-   ~/.config/opentracker/opencode-cookies.txt
-   ```
-3. Use browser extensions like "Export Cookies" for Firefox/Chrome
+If automatic browser import fails, sign in to OpenCode in a supported browser and retry `opentracker login opencode --verbose`. Do not manually export or place cookies in a Netscape file; that is not a supported login method.
 
 ## Usage
 
@@ -63,7 +58,7 @@ If automatic import doesn't work:
 # Fetch current usage (cached for 90 seconds)
 opentracker fetch opencode-go
 
-# Force refresh (skip cache)
+# Force refresh (skip the 90-second usage cache and validate keyring credentials)
 opentracker fetch opencode-go --force
 ```
 
@@ -126,10 +121,16 @@ Zen plan (`opencode-zen`) reports billing data. Micro-cent amounts (1 USD = 1e8 
 - Try with `--verbose` to see which browsers were scanned
 - If using Chrome on Linux, cookies may be encrypted — try Firefox or Zen Browser
 
+After signing in again in a supported browser, retry `opentracker login opencode --verbose`.
+
+### Keyring locked or unavailable
+
+Unlock or enable your OS keyring (on Linux, the desktop Secret Service), then retry login or fetch. OpenTracker intentionally does not use a plaintext-cookie fallback. If needed, sign in again in a supported browser and run `opentracker login opencode` to replace the saved credential.
+
 ### "session expired or no usage data found"
 
 Your cookies have expired. Run `opentracker login opencode` again to refresh them.
 
 ### "opencode workspace not set"
 
-Run `opentracker login opencode` to auto-detect your workspace. If detection fails, you can manually provide your workspace ID when prompted.
+Run `opentracker login opencode` while signed in to the intended OpenCode account. Workspace IDs must be returned and verified by the console API; there is no manual-ID override.
