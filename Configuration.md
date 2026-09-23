@@ -43,6 +43,8 @@ Cookies are stored in Netscape format at:
 
 The `login` command automatically imports cookies from your browser. See [[OpenCode]] for details.
 
+The cookie file is plaintext (not encrypted). OpenTracker sets the config directory to `0700` and the cookie file to `0600`; protect backups of your home directory as well.
+
 ## Troubleshooting
 
 ### "session expired or no usage data found"

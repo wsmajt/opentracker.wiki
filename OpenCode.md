@@ -22,9 +22,11 @@ opentracker login opencode
 This will:
 1. Open `https://opencode.ai/console/login` in your browser
 2. Wait for you to log in
-3. Automatically scan your browsers for OpenCode cookies
-4. Save them to `~/.config/opentracker/opencode-cookies.txt`
-5. Automatically detect and save your workspace ID to config
+3. Scan browser profiles for an OpenCode session and verify the imported session
+4. Save the new cookies and detected workspace ID, replacing the previous account
+5. Clear cached Go and Zen usage so the next fetch uses the new account
+
+If workspace detection fails and you press Enter at the manual workspace prompt, the login is cancelled without replacing the current account. If multiple browser profiles are logged in, `--verbose` shows which profile was selected; the first valid profile is used.
 
 **Supported browsers:** Chrome, Firefox, Zen Browser, Chromium, Edge, and more.
 
@@ -37,6 +39,10 @@ opentracker login opencode --verbose
 ```
 
 This shows which browsers were checked and why cookies were or weren't found.
+
+### Cookie Storage
+
+Cookies are stored as an **unencrypted Netscape-format file** at `~/.config/opentracker/opencode-cookies.txt`. OpenTracker restricts the config directory to `0700` and the cookie file to `0600`, including when updating files from older installations. These permissions protect against other local users, but do not encrypt the file or protect it from processes running as your user. Secure home-directory backups accordingly.
 
 ### Manual Cookie Export (Fallback)
 
