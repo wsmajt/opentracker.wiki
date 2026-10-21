@@ -4,7 +4,9 @@ Welcome to the **OpenTracker** wiki! This is the central documentation hub for t
 
 ## What is OpenTracker?
 
-OpenTracker is a lightweight CLI tool for tracking AI provider usage limits. It currently supports **OpenCode** and **Codex** with a modular architecture designed for easy extension.
+OpenTracker tracks provider quotas for **OpenCode**, **Codex**, and **Claude Code**. It also has a separate `stats opencode` command for local OpenCode token and session totals. Local stats are not provider quota data.
+
+The current test release is `1.5.0-beta.1`. The AUR package `opentracker-cli` is currently at `1.5.0beta1-1`, replacing the stable package version while the beta is tested. The planned stable release is `1.5.0`.
 
 ## Quick Links
 
@@ -12,6 +14,8 @@ OpenTracker is a lightweight CLI tool for tracking AI provider usage limits. It 
 - [[Providers]] — Provider system overview and how to add new ones
   - [[OpenCode]] — OpenCode provider details, login, and usage
   - [[Codex]] — Codex/OpenAI provider details, login, and usage
+  - [[Claude]] — Claude Code OAuth usage and credential requirements
+- [[LocalStats]] — Local OpenCode token and session totals, separate from quota providers
 
 ## Quick Start
 
@@ -27,9 +31,16 @@ opentracker login opencode
 # Or login to Codex
 opentracker login codex
 
+# Check existing Claude Code OAuth credentials
+opentracker login claude
+
 # Fetch usage data
 opentracker fetch opencode-go
 opentracker fetch codex
+opentracker fetch claude
+
+# Read local OpenCode totals, not provider quota data
+opentracker stats opencode
 ```
 
 ## Resources

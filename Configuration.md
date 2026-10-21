@@ -30,6 +30,8 @@ OpenTracker stores its configuration in a JSON file.
 | `providers.opencode.workspace` | string | Set by login | Verified OpenCode workspace ID |
 | `providers.opencode.credentialId` | string | Set by login | Required for keyring-backed use; identifies the credential record. Do not put cookies or tokens in config. |
 
+Claude and Codex credentials are not stored in this OpenTracker config. Claude reads its own Claude Code OAuth credentials or `OPENTRACKER_CLAUDE_ACCESS_TOKEN`; see [[Claude]]. Local OpenCode stats use the installed `opencode` CLI and do not need a provider entry. See [[LocalStats]].
+
 ## OpenCode Credentials
 
 Run `opentracker login opencode` to import the `__Host-console_session` cookie from a supported browser. Login verifies workspaces using OpenCode's console API. A single verified workspace is selected automatically; if multiple are available, choose one from the numbered list. The selected workspace and keyring credential ID are written to this config file; the versioned cookie and workspace record is stored in the OS keyring, not in `config.json` or a Netscape file.

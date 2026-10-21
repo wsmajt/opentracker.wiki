@@ -1,6 +1,6 @@
 # Providers
 
-OpenTracker uses a modular provider system. Each provider handles authentication and data fetching for a specific AI service.
+OpenTracker uses a modular provider system. Each provider handles authentication and data fetching for a specific service. The `stats opencode` command is a separate local utility, not a provider and not a quota report. See [[LocalStats]].
 
 ## Available Providers
 
@@ -9,6 +9,7 @@ OpenTracker uses a modular provider system. Each provider handles authentication
 | OpenCode | `opencode-go` | OpenCode AI Go plan usage tracking |
 | OpenCode | `opencode-zen` | OpenCode AI Zen pay-as-you-go billing tracking |
 | Codex | `codex` | Codex / OpenAI usage via Codex CLI auth |
+| Claude | `claude` | Claude Code OAuth usage windows |
 
 ## How Providers Work
 
@@ -38,3 +39,4 @@ func init() {
 
 - [[OpenCode]] — Login, cookie handling, plans
 - [[Codex]] — Login, OAuth tokens, usage fetching
+- [[Claude]] — Claude Code OAuth token reuse, usage windows, and limits
