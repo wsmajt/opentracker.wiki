@@ -4,9 +4,9 @@ Welcome to the **OpenTracker** wiki! This is the central documentation hub for t
 
 ## What is OpenTracker?
 
-OpenTracker tracks provider quotas for **OpenCode**, **Codex**, and **Claude Code**. It also has a separate `stats opencode` command for local OpenCode token and session totals. Local stats are not provider quota data.
+OpenTracker tracks provider quotas for **OpenCode**, **Codex**, and **Claude Code**. It can also fetch Codex and Claude accounts exposed by CLIProxyAPI's management API. The separate `stats opencode` command reports local OpenCode token and session totals, not provider quota data.
 
-The current test release is `1.5.0-beta.1`. The AUR package `opentracker-cli` is currently at `1.5.0beta1-1`, replacing the stable package version while the beta is tested. The planned stable release is `1.5.0`.
+The current test release is `1.5.0-beta.3`. The AUR package `opentracker-cli` may lag behind this source release during beta testing. The planned stable release is `1.5.0`.
 
 ## Quick Links
 
@@ -15,6 +15,7 @@ The current test release is `1.5.0-beta.1`. The AUR package `opentracker-cli` is
   - [[OpenCode]] — OpenCode provider details, login, and usage
   - [[Codex]] — Codex/OpenAI provider details, login, and usage
   - [[Claude]] — Claude Code OAuth usage and credential requirements
+  - [[CLIProxyAPI]] — CLIProxyAPI management API and proxy accounts
 - [[LocalStats]] — Local OpenCode token and session totals, separate from quota providers
 
 ## Quick Start
@@ -31,6 +32,9 @@ opentracker login opencode
 # Or login to Codex
 opentracker login codex
 
+# Save a CLIProxyAPI management key in the system keyring
+opentracker login cliproxyapi
+
 # Check existing Claude Code OAuth credentials
 opentracker login claude
 
@@ -38,6 +42,7 @@ opentracker login claude
 opentracker fetch opencode-go
 opentracker fetch codex
 opentracker fetch claude
+opentracker fetch cliproxyapi
 
 # Read local OpenCode totals, not provider quota data
 opentracker stats opencode

@@ -4,4 +4,5 @@
   - [OpenCode](OpenCode)
   - [Codex](Codex)
   - [Claude](Claude)
+  - [CLIProxyAPI](CLIProxyAPI)
 * **[Local OpenCode stats](LocalStats)**

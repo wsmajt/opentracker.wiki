@@ -30,7 +30,11 @@ OpenTracker stores its configuration in a JSON file.
 | `providers.opencode.workspace` | string | Set by login | Verified OpenCode workspace ID |
 | `providers.opencode.credentialId` | string | Set by login | Required for keyring-backed use; identifies the credential record. Do not put cookies or tokens in config. |
 
-Claude and Codex credentials are not stored in this OpenTracker config. Claude reads its own Claude Code OAuth credentials or `OPENTRACKER_CLAUDE_ACCESS_TOKEN`; see [[Claude]]. Local OpenCode stats use the installed `opencode` CLI and do not need a provider entry. See [[LocalStats]].
+Claude and Codex credentials are not stored in this OpenTracker config. Claude reads its own Claude Code OAuth credentials or `OPENTRACKER_CLAUDE_ACCESS_TOKEN`; see [[Claude]]. CLIProxyAPI's management key is stored in the OS keyring, while this config stores only its keyring credential ID. See [[CLIProxyAPI]]. Local OpenCode stats use the installed `opencode` CLI and do not need a provider entry. See [[LocalStats]].
+
+## CLIProxyAPI credentials
+
+Run `opentracker login cliproxyapi` to enter and verify the management key. OpenTracker stores the key in the OS keyring and records only a credential ID in `config.json`. The keyring must be available and unlocked. For automation, set `OPENTRACKER_CLIPROXYAPI_KEY`; it takes precedence over the saved key. See [[CLIProxyAPI]] for endpoint configuration and security requirements.
 
 ## OpenCode Credentials
 

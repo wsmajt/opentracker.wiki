@@ -10,6 +10,7 @@ OpenTracker uses a modular provider system. Each provider handles authentication
 | OpenCode | `opencode-zen` | OpenCode AI Zen pay-as-you-go billing tracking |
 | Codex | `codex` | Codex / OpenAI usage via Codex CLI auth |
 | Claude | `claude` | Claude Code OAuth usage windows |
+| CLIProxyAPI | `cliproxyapi` | Codex and Claude accounts exposed by the v8 management API |
 
 ## How Providers Work
 
@@ -40,3 +41,4 @@ func init() {
 - [[OpenCode]] — Login, cookie handling, plans
 - [[Codex]] — Login, OAuth tokens, usage fetching
 - [[Claude]] — Claude Code OAuth token reuse, usage windows, and limits
+- [[CLIProxyAPI]] — Management key setup, proxy Codex and Claude accounts, and fetch behavior

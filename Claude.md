@@ -4,7 +4,7 @@ The Claude provider reads usage windows from the Claude Code OAuth endpoint. The
 
 ## Authentication
 
-OpenTracker reuses an existing Claude Code access token. It does not launch Claude Code, refresh tokens, or write to Claude Code's credential files.
+OpenTracker reuses an existing Claude Code access token. It does not launch Claude Code, refresh tokens, or write to Claude Code's credential files. When CLIProxyAPI is configured, `fetch claude` also includes active proxy Claude accounts. See [[CLIProxyAPI]].
 
 The token source order is:
 
@@ -51,4 +51,4 @@ Each returned window has `usedPercent`, `windowSeconds`, and `resetsAt` when the
 - OpenTracker does not refresh expired tokens. Sign in again with Claude Code.
 - A token without usage access can receive HTTP 401 or 403. Reauthenticate with Claude Code or use a token with the required access.
 - macOS Keychain-only credentials are unsupported. Use a supported credentials file or set `OPENTRACKER_CLAUDE_ACCESS_TOKEN`.
-- The current test release is `1.5.0-beta.1`. The AUR package `opentracker-cli` currently uses `1.5.0beta1-1`, replacing its stable version during beta testing. The planned stable release is `1.5.0`.
+- The current test release is `1.5.0-beta.3`. The AUR package `opentracker-cli` may lag behind this source release during beta testing. The planned stable release is `1.5.0`.

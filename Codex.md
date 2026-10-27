@@ -1,6 +1,6 @@
 # Codex Provider
 
-The Codex provider tracks usage limits for [Codex](https://github.com/openai/codex) / OpenAI via the official Codex CLI authentication.
+The Codex provider tracks usage limits for [Codex](https://github.com/openai/codex) / OpenAI via the official Codex CLI authentication. When CLIProxyAPI is configured, `fetch codex` also includes active proxy Codex accounts. See [[CLIProxyAPI]].
 
 ## Supported Plans
 

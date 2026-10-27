@@ -1,0 +1,36 @@
+# CLIProxyAPI
+
+OpenTracker reads active Codex and Claude credentials from CLIProxyAPI's v8 management API and requests each account's usage through that API. It does not change proxy credentials or refresh their tokens.
+
+## Login and configuration
+
+Run `opentracker login cliproxyapi` in an interactive terminal. OpenTracker prompts for the management key without echoing it, checks the key with CLIProxyAPI, then stores it in the operating system keyring. The key is not written to `config.json` or shell history. Login requires an available, unlocked keyring.
+
+For automation, set `OPENTRACKER_CLIPROXYAPI_KEY`. The environment variable takes precedence over the keyring entry. If no key is available, `fetch cliproxyapi` reports the login command and environment variable to use.
+
+The default management URL is `http://127.0.0.1:8317`. Set `OPENTRACKER_CLIPROXYAPI_URL` to use another endpoint. OpenTracker permits HTTP only for loopback hosts. Remote hosts must use HTTPS. It does not follow redirects. Set the URL for both login and fetch when using a non-default endpoint.
+
+## Fetch usage
+
+```bash
+# Fetch active Codex and Claude proxy accounts
+opentracker fetch cliproxyapi
+
+# Include proxy accounts with the local Codex result, when available
+opentracker fetch codex
+
+# Include proxy accounts with the local Claude result, when available
+opentracker fetch claude
+```
+
+`fetch cliproxyapi` reads the v8 management credentials list and fetches usage for active Codex and Claude credentials. Proxy results use `provider: "cliproxyapi"`; `accountProvider` identifies the upstream service. The response may also include an account email and a Codex account ID.
+
+`fetch codex` retains the local Codex result and appends proxy Codex results. OpenTracker removes duplicate Codex accounts only when both results have the same non-empty authoritative ChatGPT account ID. `fetch claude` includes the local Claude result when credentials are configured, then appends proxy Claude results. CLIProxyAPI does not expose a reliable Claude account ID, so OpenTracker cannot deduplicate Claude accounts. Matching email addresses do not prove that two records belong to the same account.
+
+Proxy and combined fetches bypass the usage cache. `fetch all` fetches proxy accounts once instead of repeating them through the Codex and Claude commands. Local-only fetches retain their existing cache behavior. Claude's local rate-limit cooldown still applies.
+
+## Errors and security
+
+OpenTracker writes successful results as JSON to stdout and per-account errors to stderr. Per-account errors use an account-list ordinal, not a credential name. If any account fails, the command exits with an error status after printing successful results. A CLIProxyAPI HTTP 429 response asks you to retry later.
+
+Keep the management API key private. Keyring storage avoids plaintext files, but does not protect the key from malware or other processes running as the same user. Use HTTPS for remote endpoints and restrict access to CLIProxyAPI's management API. OpenTracker does not log the management key or put it in command arguments.
