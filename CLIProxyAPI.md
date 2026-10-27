@@ -23,11 +23,11 @@ opentracker fetch codex
 opentracker fetch claude
 ```
 
-`fetch cliproxyapi` reads the v8 management credentials list and fetches usage for active Codex and Claude credentials. Proxy results use `provider: "cliproxyapi"`; `accountProvider` identifies the upstream service. The response may also include an account email and a Codex account ID.
+`fetch cliproxyapi` reads the v8 management credentials list and fetches usage for active Codex and Claude credentials. Proxy results use `provider: "cliproxyapi"`; `accountProvider` identifies the upstream service. A result may include an account email and a Codex account ID. Email is personal information and a display label, not a stable identity. OpenTracker never uses email alone to deduplicate accounts.
 
-`fetch codex` retains the local Codex result and appends proxy Codex results. OpenTracker removes duplicate Codex accounts only when both results have the same non-empty authoritative ChatGPT account ID. `fetch claude` includes the local Claude result when credentials are configured, then appends proxy Claude results. CLIProxyAPI does not expose a reliable Claude account ID, so OpenTracker cannot deduplicate Claude accounts. Matching email addresses do not prove that two records belong to the same account.
+`fetch codex` retains the local Codex result and appends proxy Codex results. OpenTracker removes duplicate Codex accounts only when both results have the same non-empty authoritative ChatGPT account ID. For a matching local and proxy account, `fetch codex` copies the proxy email to the local result only when the local result has no email. It keeps an existing local email. `fetch all` removes duplicate Codex results by ID, but does not copy an email onto the local result. `fetch claude` includes the local Claude OAuth result when credentials are configured, then appends proxy Claude results. The local Claude OAuth result has no account email; a proxy Claude result may include one if CLIProxyAPI returns it. CLIProxyAPI does not expose a reliable Claude account ID, so OpenTracker cannot deduplicate Claude accounts. Matching email addresses do not prove that two records belong to the same account.
 
-Proxy and combined fetches bypass the usage cache. `fetch all` fetches proxy accounts once instead of repeating them through the Codex and Claude commands. Local-only fetches retain their existing cache behavior. Claude's local rate-limit cooldown still applies.
+Proxy and combined fetches bypass the usage cache. `fetch all` fetches proxy accounts once instead of repeating them through the Codex and Claude commands. It prints separate JSON arrays for provider groups, not one combined JSON document. Local-only fetches retain their existing cache behavior. Claude's local rate-limit cooldown still applies.
 
 ## Errors and security
 

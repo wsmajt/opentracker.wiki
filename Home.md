@@ -6,7 +6,7 @@ Welcome to the **OpenTracker** wiki! This is the central documentation hub for t
 
 OpenTracker tracks provider quotas for **OpenCode**, **Codex**, and **Claude Code**. It can also fetch Codex and Claude accounts exposed by CLIProxyAPI's management API. The separate `stats opencode` command reports local OpenCode token and session totals, not provider quota data.
 
-The current test release is `1.5.0-beta.3`. The AUR package `opentracker-cli` may lag behind this source release during beta testing. The planned stable release is `1.5.0`.
+The current test release is `1.5.0-beta.4`. The AUR package `opentracker-cli` may lag behind this source release during beta testing. The planned stable release is `1.5.0`.
 
 ## Quick Links
 
