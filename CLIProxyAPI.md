@@ -27,7 +27,15 @@ opentracker fetch claude
 
 `fetch codex` retains the local Codex result and appends proxy Codex results. OpenTracker removes duplicate Codex accounts only when both results have the same non-empty authoritative ChatGPT account ID. For a matching local and proxy account, `fetch codex` copies the proxy email to the local result only when the local result has no email. It keeps an existing local email. `fetch all` removes duplicate Codex results by ID, but does not copy an email onto the local result. `fetch claude` includes the local Claude OAuth result when credentials are configured, then appends proxy Claude results. The local Claude OAuth result has no account email; a proxy Claude result may include one if CLIProxyAPI returns it. CLIProxyAPI does not expose a reliable Claude account ID, so OpenTracker cannot deduplicate Claude accounts. Matching email addresses do not prove that two records belong to the same account.
 
-Proxy and combined fetches bypass the usage cache. `fetch all` fetches proxy accounts once instead of repeating them through the Codex and Claude commands. It prints separate JSON arrays for provider groups, not one combined JSON document. Local-only fetches retain their existing cache behavior. Claude's local rate-limit cooldown still applies.
+Codex, proxy, and combined fetches bypass the usage cache. `fetch all` fetches proxy accounts once instead of repeating them through the Codex and Claude commands. It prints separate JSON arrays for provider groups, not one combined JSON document. OpenCode and local Claude fetches retain their existing cache behavior. Claude's local rate-limit cooldown still applies.
+
+## Reset a Codex account
+
+`opentracker reset codex --account <authIndex>` sends an explicit reset action through CLIProxyAPI v8. It never resets a local Codex account directly, and fetch commands never reset usage. First fetch proxy accounts and identify the intended enabled Codex account by its `authIndex` and `accountId`. The reset prompt displays the full SHA-256 fingerprint of that account ID, not the ID itself. Verify the fingerprint, then type `RESET` in the interactive terminal. Non-interactive use is rejected before a request is sent.
+
+The JSON result includes a status, an operation ID, and `windows_reset` when the service reports a count. The operation may consume one reset credit. A completed reset is not retried automatically. To confirm a separate reset, pass the operation ID from the prior result with `--new <operation-id>` and confirm again. The ID must match the prior completed operation for that account.
+
+OpenTracker writes a private local journal before sending the request. If the outcome is unknown, the journal remains unresolved and blocks another reset for that account. A failed cooldown cleanup also blocks another reset, because the credit may already have been consumed. Do not retry or delete the journal. Inspect the account and proxy, then seek manual assistance. This protection is local and does not carry across machines or separate state directories. Safe locking and durable journal support is available on Linux, macOS, FreeBSD, OpenBSD, NetBSD, and DragonFly BSD. Other platforms refuse reset actions. The Codex and CLIProxyAPI endpoints may change.
 
 ## Errors and security
 

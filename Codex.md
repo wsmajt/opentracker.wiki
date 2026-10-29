@@ -46,10 +46,10 @@ OpenTracker reads this file automatically. The `CODEX_HOME` environment variable
 ### Fetch Usage Data
 
 ```bash
-# Fetch current usage (cached for 90 seconds)
+# Fetch current usage (Codex results bypass the usage cache)
 opentracker fetch codex
 
-# Force refresh (skip cache)
+# Force fetch (Codex does not use the usage cache)
 opentracker fetch codex --force
 ```
 
@@ -123,3 +123,20 @@ npm install -g @openai/codex
 The local Codex result may include `accountEmail` when the usage response supplies it. When `fetch codex` finds a proxy Codex result with the same non-empty authoritative ChatGPT account ID, OpenTracker removes the duplicate proxy result. If that proxy result has an email and the local result does not, OpenTracker adds the email to the local result. An existing local email is kept. `fetch all` also removes duplicate accounts by ID, but does not copy the proxy email to the local result.
 
 An email is personal information and a display label, not a stable account ID. OpenTracker does not deduplicate accounts based on email. See [[CLIProxyAPI]] for combined and proxy-only output.
+
+## Reset-credit details and reset actions
+
+Codex usage may include `resetCredits.available` and `resetCredits.applicable`. If a count is missing, its value is unknown, not zero. Local Codex and CLIProxyAPI fetches both request credit details on a bounded, best-effort basis. A details count takes precedence when present, including zero. A failed details request does not block usage output or turn an unknown count into zero. The optional `credits` list contains available reset-credit details from the service, but may be capped and shorter than `available`. Each listed credit has an `expiresAt` value when known. It is `null` when the service says it does not expire, and omitted when expiry is unknown. For example:
+
+```json
+"resetCredits": {
+  "available": 2,
+  "applicable": 1,
+  "credits": [
+    {"expiresAt": "2026-11-01T12:00:00Z"},
+    {"expiresAt": null}
+  ]
+}
+```
+
+See [[CLIProxyAPI]] for the explicit reset action and safety requirements.
