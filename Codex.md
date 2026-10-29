@@ -140,3 +140,9 @@ Codex usage may include `resetCredits.available` and `resetCredits.applicable`. 
 ```
 
 See [[CLIProxyAPI]] for the explicit reset action and safety requirements.
+
+### Reset target metadata
+
+When a CLIProxyAPI Codex credential has one unambiguous, consistent account ID and auth index, its result may include `resetTarget` with `accountId` and `authIndex`. A matching local Codex result may include it only when OpenTracker verified that exact proxy account. The account ID is account data, not a credential or token. Output does not include the CLIProxyAPI management key or OAuth tokens.
+
+OpenTracker omits `resetTarget` when the ID or index is missing, conflicting, duplicated, or otherwise unsafe to select. Do not infer a target from an email address or the result's position. This metadata identifies a candidate account; it does not prove that the upstream service will accept a reset.
