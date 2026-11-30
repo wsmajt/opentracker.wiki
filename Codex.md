@@ -120,7 +120,7 @@ npm install -g @openai/codex
 
 ## Account email
 
-The local Codex result may include `accountEmail` when the usage response supplies it. When `fetch codex` finds a proxy Codex result with the same non-empty authoritative ChatGPT account ID, OpenTracker removes the duplicate proxy result. If that proxy result has an email and the local result does not, OpenTracker adds the email to the local result. An existing local email is kept. `fetch all` also removes duplicate accounts by ID, but does not copy the proxy email to the local result.
+The local Codex result may include `accountEmail` when the usage response supplies it. Proxy Codex credentials that share a ChatGPT account ID, such as seats in the same Team or Business workspace, appear as separate results. `fetch codex` combines the local result with a proxy result only when the local account ID matches exactly one proxy credential whose account ID and auth index are unique and unambiguous. Shared or ambiguous matches keep the local and proxy results separate. When combining, OpenTracker adds the proxy email to the local result only if the local result has none. An existing local email is kept. `fetch all` uses the same matching rule but does not copy the proxy email to the local result.
 
 An email is personal information and a display label, not a stable account ID. OpenTracker does not deduplicate accounts based on email. See [[CLIProxyAPI]] for combined and proxy-only output.
 
