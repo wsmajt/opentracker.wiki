@@ -11,6 +11,14 @@ OpenTracker uses a modular provider system. Each provider handles authentication
 | Codex | `codex` | Codex / OpenAI usage via Codex CLI auth |
 | Claude | `claude` | Claude Code OAuth usage windows |
 | CLIProxyAPI | `cliproxyapi` | Codex and Claude accounts exposed by the v8 management API |
+| OpenRouter | `openrouter` | Spending and limit for the configured API key |
+| DeepSeek | `deepseek` | API balance by currency |
+| z.ai Global | `zai` | Personal quota windows (experimental) |
+| GitHub Copilot | `copilot` | Personal AI credit usage for the current UTC month |
+| Kimi Code | `kimi` | Coding plan usage (experimental) |
+| Cursor | `cursor` | Personal plan usage from `cursor-agent` (experimental, Linux) |
+
+For setup, credentials, response examples, and which readings are supported, see the [provider reference](https://github.com/wsmajt/opentracker/blob/main/docs/providers.md). [[Reports]] describes the shared CLI formats.
 
 ## How Providers Work
 

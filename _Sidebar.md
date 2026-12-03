@@ -6,3 +6,4 @@
   - [Claude](Claude)
   - [CLIProxyAPI](CLIProxyAPI)
 * **[Local OpenCode stats](LocalStats)**
+* **[Reports and diagnostics](Reports)**

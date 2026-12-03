@@ -51,4 +51,3 @@ Each returned window has `usedPercent`, `windowSeconds`, and `resetsAt` when the
 - OpenTracker does not refresh expired tokens. Sign in again with Claude Code.
 - A token without usage access can receive HTTP 401 or 403. Reauthenticate with Claude Code or use a token with the required access.
 - macOS Keychain-only credentials are unsupported. Use a supported credentials file or set `OPENTRACKER_CLAUDE_ACCESS_TOKEN`.
-- The current stable release is `1.5.1`. The AUR package `opentracker-cli` may not yet match this release.

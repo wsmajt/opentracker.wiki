@@ -4,9 +4,9 @@ Welcome to the **OpenTracker** wiki. Use the links below to find provider and co
 
 ## What is OpenTracker?
 
-OpenTracker tracks provider quotas for **OpenCode**, **Codex**, and **Claude Code**. It can also fetch Codex and Claude accounts exposed by CLIProxyAPI's management API. The separate `stats opencode` command reports local OpenCode token and session totals, not provider quota data.
+OpenTracker tracks provider quotas, API balances, and spending. It can also fetch separate Codex and Claude accounts through CLIProxyAPI. See [[Providers]] for the supported services and [[Reports]] for subscription dates, normalized JSON, and optional history.
 
-The current stable release is `1.5.1`. The AUR package `opentracker-cli` may not yet match this release. The account-display behavior described in [[CLIProxyAPI]] and [[Codex]] — every active Codex credential listed separately, and local and proxy results combined only on an unambiguous match — requires OpenTracker `1.5.2` or newer.
+This documentation covers OpenTracker CLI `1.6.0`. Check `opentracker version` for your installed CLI and the [AUR package page](https://aur.archlinux.org/packages/opentracker-cli) for its published package version.
 
 ## Quick Links
 
@@ -17,6 +17,7 @@ The current stable release is `1.5.1`. The AUR package `opentracker-cli` may not
   - [[Claude]] — Claude Code OAuth usage and credential requirements
   - [[CLIProxyAPI]] — CLIProxyAPI management API and proxy accounts
 - [[LocalStats]] — Local OpenCode token and session totals, separate from quota providers
+- [[Reports]] — JSON reports, subscription dates, history, and diagnostics
 
 ## Quick Start
 
